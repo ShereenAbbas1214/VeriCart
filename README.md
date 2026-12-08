@@ -153,4 +153,4 @@ This project uses synthetic demonstration data. No real student personal informa
 
 ## 13. Project Repository
 
-GitHub repository link will be added after repository creation.
+https://github.com/ShereenAbbas1214/VeriCart
