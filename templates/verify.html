@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Certificate | VeriCart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #171322;
+            color: #f5efff;
+            min-height: 100vh;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #211a30;
+            border-right: 1px solid #382c49;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 35px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #a65b9e, #704477);
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-size: 21px;
+            font-weight: 750;
+        }
+
+        .brand-name span {
+            color: #d58acb;
+        }
+
+        .menu-label {
+            color: #91849f;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin: 12px 0;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            border-radius: 10px;
+            color: #c1b5d0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: linear-gradient(100deg, #704477, #56335e);
+            color: white;
+        }
+
+        .nav-icon {
+            width: 23px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            background: #302440;
+            border: 1px solid #493653;
+            padding: 17px;
+            border-radius: 13px;
+        }
+
+        .sidebar-bottom h4 {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-bottom p {
+            color: #b6a9c4;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .online-dot {
+            display: inline-block;
+            height: 8px;
+            width: 8px;
+            background: #63d6a0;
+            border-radius: 50%;
+            margin-right: 7px;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .breadcrumb {
+            color: #9d91ab;
+            font-size: 13px;
+        }
+
+        .breadcrumb span {
+            color: #e7c2e5;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: #282035;
+            padding: 9px 15px;
+            border: 1px solid #40334e;
+            border-radius: 12px;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: #a65b9e;
+            font-weight: bold;
+        }
+
+        .admin-profile p {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .admin-profile small {
+            display: block;
+            color: #a99bb7;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            margin-bottom: 9px;
+        }
+
+        .page-heading p {
+            color: #a99bb7;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(230px, 0.8fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .form-card,
+        .info-card {
+            background: #282035;
+            border: 1px solid #40334e;
+            border-radius: 17px;
+            padding: 27px;
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding-bottom: 21px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid #40334e;
+        }
+
+        .card-icon {
+            width: 43px;
+            height: 43px;
+            background: #493052;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+        }
+
+        .card-heading h2 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .card-heading p {
+            color: #a99bb7;
+            font-size: 11px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #e6d9ed;
+            margin-bottom: 9px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #50415f;
+            border-radius: 9px;
+            outline: none;
+            background: #1e1828;
+            color: white;
+            font-size: 13px;
+            margin-bottom: 23px;
+        }
+
+        input::placeholder {
+            color: #82758e;
+        }
+
+        input:focus {
+            border-color: #bd76b3;
+            box-shadow: 0 0 0 3px rgba(166,91,158,0.13);
+        }
+
+        .upload-area {
+            display: block;
+            border: 1px dashed #886391;
+            background: #302440;
+            padding: 25px 15px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: #d58acb;
+            background: #382a47;
+        }
+
+        .upload-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .upload-area strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .upload-area small {
+            color: #a99bb7;
+            font-size: 11px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-name {
+            color: #d58acb;
+            font-size: 11px;
+            margin-top: 10px;
+            word-break: break-word;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: linear-gradient(110deg, #704477, #a65b9e);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(166,91,158,0.25);
+        }
+
+        .info-card h3 {
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 11px;
+            margin-bottom: 19px;
+        }
+
+        .info-item span {
+            font-size: 18px;
+        }
+
+        .info-item strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            color: #a99bb7;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .security-note {
+            margin-top: 18px;
+            background: #302440;
+            border: 1px solid #493653;
+            border-radius: 11px;
+            padding: 15px;
+            color: #c5b7d0;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .security-note strong {
+            color: #e8c4e4;
+        }
+
+        .footer {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #382c49;
+            color: #91849f;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @media(max-width: 1000px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                padding: 25px 20px;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 16px;
+            }
+
+            .brand {
+                padding-bottom: 15px;
+            }
+
+            .menu-label {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .nav-link {
+                white-space: nowrap;
+                margin: 0;
+                padding: 10px;
+            }
+
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .main {
+                padding: 22px 15px;
+            }
+
+            .form-card,
+            .info-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">◈</div>
+            <div class="brand-name">Veri<span>Cart</span></div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="/" class="nav-link">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="/issue" class="nav-link">
+                <span class="nav-icon">✚</span>
+                Issue Certificate
+            </a>
+
+            <a href="/verify" class="nav-link active">
+                <span class="nav-icon">⌕</span>
+                Verify Certificate
+            </a>
+
+            <a href="/revoke" class="nav-link">
+                <span class="nav-icon">⊘</span>
+                Revoke Certificate
+            </a>
+
+            <a href="/records" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Blockchain Records
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <h4><span class="online-dot"></span>Local Network</h4>
+            <p>Ganache Ethereum development network</p>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div class="breadcrumb">
+                Workspace / Certificate Management / <span>Verify</span>
+            </div>
+
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <p>Administrator</p>
+                    <small>System Management</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-heading">
+            <h1>Verify Certificate</h1>
+            <p>
+                Validate academic certificate authenticity by comparing
+                the uploaded PDF document with its blockchain record.
+            </p>
+        </div>
+
+        <div class="content-grid">
+
+            <section class="form-card">
+
+                <div class="card-heading">
+                    <div class="card-icon">🔍</div>
+                    <div>
+                        <h2>Certificate Verification</h2>
+                        <p>Provide the certificate details to continue</p>
+                    </div>
+                </div>
+
+                <form action="/verify" method="POST" enctype="multipart/form-data">
+
+                    <label>Certificate ID</label>
+
+                    <input
+                        type="text"
+                        name="certificate_id"
+                        placeholder="Enter Certificate ID"
+                        value="{{ request.args.get('certificate_id', '') }}"
+                        required
+                    >
+
+                    <label>Upload Original Certificate PDF</label>
+
+                    <label class="upload-area" for="certificate">
+                        <div class="upload-icon">📁</div>
+                        <strong>Click here to upload your certificate</strong>
+                        <small>PDF files only</small>
+                        <div class="file-name" id="file-name">
+                            No file selected
+                        </div>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="certificate"
+                        name="certificate"
+                        accept=".pdf"
+                        required
+                    >
+
+                    <button type="submit" class="submit-btn">
+                        🔍 &nbsp; Verify Certificate
+                    </button>
+
+                </form>
+
+            </section>
+
+            <aside>
+
+                <div class="info-card">
+
+                    <h3>How Verification Works</h3>
+
+                    <div class="info-item">
+                        <span>📌</span>
+                        <div>
+                            <strong>1. Certificate ID</strong>
+                            <p>Enter the unique ID printed on the certificate.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span>📄</span>
+                        <div>
+                            <strong>2. Upload PDF</strong>
+                            <p>Upload the original certificate document.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span>⛓</span>
+                        <div>
+                            <strong>3. Blockchain Check</strong>
+                            <p>The document hash is checked against its blockchain record.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="security-note">
+                    <strong>🔒 Secure Verification</strong><br>
+                    SHA-256 hashing helps identify document modifications.
+                    A revoked certificate will not be considered active.
+                </div>
+
+            </aside>
+
+        </div>
+
+        <div class="footer">
+            VeriCart © 2026 | Blockchain-Based Academic Certificate Verification System
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    const fileInput = document.getElementById("certificate");
+    const fileName = document.getElementById("file-name");
+
+    fileInput.addEventListener("change", function () {
+        if (this.files.length > 0) {
+            fileName.textContent = "Selected: " + this.files[0].name;
+        } else {
+            fileName.textContent = "No file selected";
+        }
+    });
+</script>
+
+</body>
+</html>

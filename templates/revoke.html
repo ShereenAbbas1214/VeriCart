@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revoke Certificate | VeriCart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #171322;
+            color: #f5efff;
+            min-height: 100vh;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: #211a30;
+            border-right: 1px solid #382c49;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 35px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #a65b9e, #704477);
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-size: 21px;
+            font-weight: 750;
+        }
+
+        .brand-name span {
+            color: #d58acb;
+        }
+
+        .menu-label {
+            color: #91849f;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin: 12px 0;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            border-radius: 10px;
+            color: #c1b5d0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: linear-gradient(100deg, #704477, #56335e);
+            color: white;
+        }
+
+        .nav-icon {
+            width: 23px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            background: #302440;
+            border: 1px solid #493653;
+            padding: 17px;
+            border-radius: 13px;
+        }
+
+        .sidebar-bottom h4 {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-bottom p {
+            color: #b6a9c4;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .online-dot {
+            display: inline-block;
+            height: 8px;
+            width: 8px;
+            background: #63d6a0;
+            border-radius: 50%;
+            margin-right: 7px;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .breadcrumb {
+            color: #9d91ab;
+            font-size: 13px;
+        }
+
+        .breadcrumb span {
+            color: #e7c2e5;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: #282035;
+            padding: 9px 15px;
+            border: 1px solid #40334e;
+            border-radius: 12px;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: #a65b9e;
+            font-weight: bold;
+        }
+
+        .admin-profile p {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .admin-profile small {
+            display: block;
+            color: #a99bb7;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            margin-bottom: 9px;
+        }
+
+        .page-heading p {
+            color: #a99bb7;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(230px, 0.8fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .form-card,
+        .info-card {
+            background: #282035;
+            border: 1px solid #40334e;
+            border-radius: 17px;
+            padding: 27px;
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding-bottom: 21px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid #40334e;
+        }
+
+        .card-icon {
+            width: 43px;
+            height: 43px;
+            background: #493052;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+        }
+
+        .card-heading h2 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .card-heading p {
+            color: #a99bb7;
+            font-size: 11px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #e6d9ed;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #50415f;
+            border-radius: 9px;
+            outline: none;
+            background: #1e1828;
+            color: white;
+            font-size: 13px;
+        }
+
+        input::placeholder {
+            color: #82758e;
+        }
+
+        input:focus {
+            border-color: #bd76b3;
+            box-shadow: 0 0 0 3px rgba(166,91,158,0.13);
+        }
+
+        .warning {
+            margin-top: 20px;
+            background: rgba(190, 91, 112, 0.12);
+            border: 1px solid rgba(211, 115, 137, 0.3);
+            border-radius: 11px;
+            padding: 15px;
+            color: #e7b6c2;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .warning strong {
+            display: block;
+            color: #f0bdcb;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 24px;
+            background: linear-gradient(110deg, #8c3f67, #b45c8b);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(180,92,139,0.2);
+        }
+
+        .info-card h3 {
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 11px;
+            margin-bottom: 19px;
+        }
+
+        .info-item span {
+            font-size: 18px;
+        }
+
+        .info-item strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            color: #a99bb7;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #382c49;
+            color: #91849f;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @media(max-width: 1000px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                padding: 25px 20px;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 16px;
+            }
+
+            .brand {
+                padding-bottom: 15px;
+            }
+
+            .menu-label {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .nav-link {
+                white-space: nowrap;
+                margin: 0;
+                padding: 10px;
+            }
+
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .main {
+                padding: 22px 15px;
+            }
+
+            .form-card,
+            .info-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">◈</div>
+            <div class="brand-name">Veri<span>Cart</span></div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="/" class="nav-link">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="/issue" class="nav-link">
+                <span class="nav-icon">✚</span>
+                Issue Certificate
+            </a>
+
+            <a href="/verify" class="nav-link">
+                <span class="nav-icon">⌕</span>
+                Verify Certificate
+            </a>
+
+            <a href="/revoke" class="nav-link active">
+                <span class="nav-icon">⊘</span>
+                Revoke Certificate
+            </a>
+
+            <a href="/records" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Blockchain Records
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <h4><span class="online-dot"></span>Local Network</h4>
+            <p>Ganache Ethereum development network</p>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div class="breadcrumb">
+                Workspace / Certificate Management / <span>Revoke</span>
+            </div>
+
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <p>Administrator</p>
+                    <small>System Management</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-heading">
+            <h1>Revoke Certificate</h1>
+            <p>
+                Manage certificate validity by revoking certificates
+                that should no longer be considered active.
+            </p>
+        </div>
+
+        <div class="content-grid">
+
+            <section class="form-card">
+
+                <div class="card-heading">
+                    <div class="card-icon">🚫</div>
+                    <div>
+                        <h2>Certificate Revocation</h2>
+                        <p>Enter the certificate ID to continue</p>
+                    </div>
+                </div>
+
+                <form action="/revoke" method="POST">
+
+                    <label>Certificate ID</label>
+
+                    <input
+                        type="text"
+                        name="certificate_id"
+                        placeholder="Enter Certificate ID"
+                        required
+                    >
+
+                    <div class="warning">
+                        <strong>⚠ Permanent Blockchain Action</strong>
+                        Certificate revocation is recorded permanently
+                        on the blockchain. Check the ID carefully before
+                        submitting this request.
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        ⊘ &nbsp; Revoke Certificate
+                    </button>
+
+                </form>
+
+            </section>
+
+            <aside class="info-card">
+
+                <h3>Before You Revoke</h3>
+
+                <div class="info-item">
+                    <span>🔎</span>
+                    <div>
+                        <strong>Check Certificate ID</strong>
+                        <p>Make sure you have entered the correct certificate ID.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span>🔐</span>
+                    <div>
+                        <strong>Authorized Issuer</strong>
+                        <p>Only the original authorized issuer can revoke the certificate.</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span>⛓</span>
+                    <div>
+                        <strong>Blockchain Record</strong>
+                        <p>The revocation status is recorded on the blockchain.</p>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+
+        <div class="footer">
+            VeriCart © 2026 | Blockchain-Based Academic Certificate Verification System
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

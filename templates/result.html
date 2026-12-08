@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ title }} | VeriCart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #171322;
+            color: #f5efff;
+            min-height: 100vh;
+        }
+
+        .page {
+            max-width: 950px;
+            margin: auto;
+            padding: 35px 22px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 45px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand span {
+            color: #d58acb;
+        }
+
+        .top-label {
+            color: #b9a9c9;
+            font-size: 12px;
+            background: #282035;
+            border: 1px solid #40334e;
+            padding: 10px 15px;
+            border-radius: 20px;
+        }
+
+        .result-card {
+            background: #282035;
+            border: 1px solid #40334e;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .result-header {
+            text-align: center;
+            padding: 38px 25px;
+            background: linear-gradient(120deg, #302440, #382644);
+            border-bottom: 1px solid #493653;
+        }
+
+        .status-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 18px;
+            font-size: 30px;
+            background: {{ status_bg | default('#493653') }};
+            color: {{ status_color | default('#d58acb') }};
+        }
+
+        .result-header h1 {
+            font-size: 25px;
+            margin-bottom: 10px;
+            color: {{ status_color | default('#e8c4e4') }};
+        }
+
+        .result-header p {
+            color: #b9a9c9;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .result-body {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .detail-box {
+            background: #211a2d;
+            border: 1px solid #40334e;
+            border-radius: 12px;
+            padding: 17px;
+            min-width: 0;
+        }
+
+        .detail-box.full {
+            grid-column: 1 / -1;
+        }
+
+        .detail-label {
+            display: block;
+            color: #a99bb7;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+
+        .detail-value {
+            color: #f2eaf8;
+            font-size: 13px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+            line-height: 1.7;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .action-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 19px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .primary {
+            background: linear-gradient(110deg, #704477, #a65b9e);
+            color: white;
+        }
+
+        .secondary {
+            background: #382b45;
+            border: 1px solid #594565;
+            color: #e8d9ef;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 28px;
+            color: #91849f;
+            font-size: 11px;
+        }
+
+        @media(max-width: 600px) {
+            .page {
+                padding: 22px 13px;
+            }
+
+            .topbar {
+                margin-bottom: 25px;
+            }
+
+            .result-header {
+                padding: 30px 15px;
+            }
+
+            .result-header h1 {
+                font-size: 21px;
+            }
+
+            .result-body {
+                padding: 20px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-box.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="topbar">
+        <div class="brand">Veri<span>Cart</span></div>
+        <div class="top-label">Blockchain Certificate System</div>
+    </header>
+
+    <main class="result-card">
+
+        <section class="result-header">
+
+            <div class="status-icon">
+                {{ status_icon | default('✓') }}
+            </div>
+
+            <h1>{{ title }}</h1>
+
+            <p>{{ message }}</p>
+
+        </section>
+
+        <section class="result-body">
+
+            <h2 class="section-title">{{ section_title | default('Certificate Information') }}</h2>
+
+            <div class="details-grid">
+
+                {% for item in details %}
+                <div class="detail-box {% if item.full %}full{% endif %}">
+
+                    <span class="detail-label">
+                        {{ item.label }}
+                    </span>
+
+                    <div class="detail-value">
+                        {{ item.value }}
+                    </div>
+
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <div class="actions">
+
+                {% for action in actions %}
+                    <a href="{{ action.url }}"
+                       class="action-btn {% if loop.first %}primary{% else %}secondary{% endif %}">
+                        {{ action.label }}
+                    </a>
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        VeriCart © 2026 | Blockchain-Based Academic Certificate Verification System
+    </footer>
+
+</div>
+
+</body>
+</html>

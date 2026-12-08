@@ -1,0 +1,196 @@
+{
+    "address": "0x88F5b7C1D19cC2c70E655Eaa02799D7D9e13b50c",
+    "abi": [
+        {
+            "inputs": [],
+            "stateMutability": "nonpayable",
+            "type": "constructor"
+        },
+        {
+            "anonymous": false,
+            "inputs": [
+                {
+                    "indexed": false,
+                    "internalType": "string",
+                    "name": "certificateId",
+                    "type": "string"
+                },
+                {
+                    "indexed": false,
+                    "internalType": "address",
+                    "name": "issuer",
+                    "type": "address"
+                }
+            ],
+            "name": "CertificateIssued",
+            "type": "event"
+        },
+        {
+            "anonymous": false,
+            "inputs": [
+                {
+                    "indexed": false,
+                    "internalType": "string",
+                    "name": "certificateId",
+                    "type": "string"
+                }
+            ],
+            "name": "CertificateRevoked",
+            "type": "event"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "issuer",
+                    "type": "address"
+                }
+            ],
+            "name": "authorizeIssuer",
+            "outputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "address",
+                    "name": "",
+                    "type": "address"
+                }
+            ],
+            "name": "authorizedIssuers",
+            "outputs": [
+                {
+                    "internalType": "bool",
+                    "name": "",
+                    "type": "bool"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "string",
+                    "name": "certificateId",
+                    "type": "string"
+                }
+            ],
+            "name": "getCertificateDetails",
+            "outputs": [
+                {
+                    "internalType": "bytes32",
+                    "name": "documentHash",
+                    "type": "bytes32"
+                },
+                {
+                    "internalType": "address",
+                    "name": "issuer",
+                    "type": "address"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "issueDate",
+                    "type": "uint256"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "revoked",
+                    "type": "bool"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "exists",
+                    "type": "bool"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "string",
+                    "name": "certificateId",
+                    "type": "string"
+                },
+                {
+                    "internalType": "bytes32",
+                    "name": "documentHash",
+                    "type": "bytes32"
+                }
+            ],
+            "name": "issueCertificate",
+            "outputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        },
+        {
+            "inputs": [],
+            "name": "owner",
+            "outputs": [
+                {
+                    "internalType": "address",
+                    "name": "",
+                    "type": "address"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "string",
+                    "name": "certificateId",
+                    "type": "string"
+                }
+            ],
+            "name": "revokeCertificate",
+            "outputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        },
+        {
+            "inputs": [
+                {
+                    "internalType": "string",
+                    "name": "certificateId",
+                    "type": "string"
+                },
+                {
+                    "internalType": "bytes32",
+                    "name": "documentHash",
+                    "type": "bytes32"
+                }
+            ],
+            "name": "verifyCertificate",
+            "outputs": [
+                {
+                    "internalType": "bool",
+                    "name": "hashMatches",
+                    "type": "bool"
+                },
+                {
+                    "internalType": "bool",
+                    "name": "isActive",
+                    "type": "bool"
+                },
+                {
+                    "internalType": "address",
+                    "name": "issuer",
+                    "type": "address"
+                },
+                {
+                    "internalType": "uint256",
+                    "name": "issueDate",
+                    "type": "uint256"
+                }
+            ],
+            "stateMutability": "view",
+            "type": "function"
+        }
+    ]
+}
